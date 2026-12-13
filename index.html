@@ -21,7 +21,7 @@
 @media(max-width:350px){.learn-actions{grid-template-columns:1fr}.concept-tiles.three{grid-template-columns:1fr}.learn-scale{grid-template-columns:1fr}}
 .learn-optional .btn{min-height:44px}button{min-width:44px}
 .air-invite{display:block;width:100%;font:inherit;color:#123456;text-align:right;background:linear-gradient(115deg,#d5eeff,#edfbfb);border:1px solid #a5dce6;border-radius:21px;padding:14px 16px;margin:14px 0 20px;cursor:pointer;box-shadow:0 5px 13px #164f8020}.air-invite strong,.air-invite small{display:block}.air-invite strong{font-size:1.18rem;line-height:1.35;margin:5px 0}.air-invite small{font-weight:700;font-size:.93rem;color:#12605d}.air-invite svg{float:left;width:23%;max-width:84px}.air-invite b{clear:both;display:flex;justify-content:center;align-items:center;gap:9px;background:#096765;color:white;border-radius:14px;min-height:46px;margin-top:12px;font-size:1rem;padding:6px 8px;text-align:center}.air-invite:active b{background:#064f52}
-</style>
+.learn-card .explain strong{color:#483593}.idea{display:block;margin-top:.45em}.curious{margin-top:10px;border-radius:14px;background:#e8f6f5;color:#164747;padding:0 12px}.curious summary{padding:12px 0;line-height:1.45;font-weight:700;cursor:pointer}.curious p{margin:0;padding:0 0 12px;line-height:1.55}</style>
 <style>.compact-lesson-head{margin:0 0 8px;gap:9px}.compact-lesson-head h1{font-size:1.3rem;letter-spacing:0;margin-top:1px;line-height:1.26}.learn-heading{min-width:0}.learn-heading .small{font-size:.78rem}.learn-meter{margin:5px 0 10px}.learn-card{padding:14px}.learn-card .explain{line-height:1.55;margin-bottom:10px}.learn-card .learn-visual{padding:9px;margin:8px 0 0}.learn-visual svg{max-height:171px}.learn-card .learn-caption{font-size:.88rem;line-height:1.4;margin-top:7px}.learn-card .unit-glossary{padding:7px 9px;margin:8px 0;line-height:1.35}.learn-card .unit-glossary>strong{font-size:.8rem}.learn-card .unit-glossary dl{margin:3px 0;display:flex;flex-wrap:wrap;gap:4px 12px}.learn-card .unit-glossary dt,.learn-card .unit-glossary dd{font-size:.82rem}.learn-actions{grid-template-columns:1fr auto;margin-top:10px}.learn-actions>.btn:only-child{grid-column:1/-1}.learn-footer details{margin-top:6px}.learn-optional .btn{min-height:44px}.question-footer .btn.ghost{min-height:42px}@media(max-width:360px){.learn-card{padding:12px}.learn-card .explain{font-size:.98rem}.learn-visual svg{max-height:155px}}</style><style>.class-table{border-collapse:collapse;width:100%;table-layout:fixed;font-size:.89rem;line-height:1.4}.class-table th,.class-table td{padding:9px 4px;border-bottom:1px solid var(--line);text-align:center}.class-table thead th{background:#e9ecfa;color:#344562}.class-table th:first-child{width:40%;text-align:right}.class-table td{background:white}.class-table tbody th{background:#f4f6fc;font-weight:650}.temp-labels{margin-top:6px;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}.temp-labels .eqrow{padding:5px 2px}.temp-labels small{font-size:.72rem;line-height:1.25}.temp-labels b{font-size:.92rem}.balance-pair{display:grid;gap:9px}.balance-pair>div{padding:4px;background:white;border:1px solid var(--line);border-radius:10px;text-align:center}.balance-pair b{font-size:.92rem}.worksheet-data{margin:9px 0;padding:10px;background:#f4f7fd;border:1px solid var(--line);border-radius:13px}.ws-name{font-weight:750;margin-bottom:6px}.ws-values{display:grid;grid-template-columns:1fr 1fr;gap:7px}.ws-values>div{background:white;border:1px solid var(--line);border-radius:9px;display:grid;text-align:center;padding:5px}.ws-values small{font-size:.79rem}.ws-values b{font-size:1.13rem}.ws-target{font-size:.92rem;margin-top:6px;text-align:center}.ws-target bdi{font-weight:700}</style></head>
 <body><header class="top"><div class="top-inner"><div class="brand"><div class="logo" aria-hidden="true">⚗️</div><div><strong>מעבדת המדע</strong><small>כיתה ז׳ • יוצאות לגלות</small></div></div><div id="points" class="pill" aria-label="כוכבים">★ 0</div></div></header><main id="app" class="wrap" tabindex="-1"></main><nav id="nav" class="nav" aria-label="ניווט"><div class="nav-inner"><button data-act="home"><b>⌂</b>הבית</button><button data-act="mistakes"><b>↻</b>עוד סיבוב</button><button data-act="progress"><b>▥</b>ההתקדמות שלי</button></div></nav><div id="toast" class="toast hidden" role="status"></div>
 <script>
@@ -234,6 +234,128 @@ const curiosities={
  'פחמן דו־חמצני: שימושים':'מה הקשר בין משקה מוגז לכיבוי אש?', 'גזים בנפח שווה':'אותו נפח, אותה מסה?'
 };
 for(const l of DATA.lessons)for(const c of LEARN[l.id])c.title=curiosities[c.title]||c.title;
+// Address the existing cards in place. Their positions are saved on the device.
+{
+ const show=(id,i,text,question,answer)=>{
+   const c=LEARN[id][i];
+   c.text=text;
+   if(question)c.more=[question,answer];
+ };
+ const caption=(id,i,text)=>LEARN[id][i].visual.caption=text;
+ const f=focused?1:0;
+ if(!focused){
+   show('s1',0,'דמייני כוס עם מים, קוביית קרח ואוויר מעל המים. בכוס אחת יש שלושה מצבי צבירה! הקרח מוצק, המים נוזל והאוויר גז. מצב צבירה מתאר באיזו צורה החומר נמצא כרגע.');
+   caption('s1',0,'בדוגמאות כאן טמפרטורת החדר היא 25 מעלות צלזיוס. גם כספית היא נוזל בטמפרטורה הזאת, אף שהיא מתכת.');
+   show('s1',1,'מה יקרה אם נעביר את הקרח ואת המים לקערה? הקרח שומר על צורתו. המים מקבלים את צורת הקערה, אבל תופסים אותו נפח, כלומר אותה כמות מקום. גז מתפשט וממלא את החלל הזמין לו.');
+   show('s1',2,'גם חול וגם מים נשפכים. אז איך אפשר להבדיל ביניהם? דמייני שאת מסתכלת על גרגר חול אחד בזכוכית מגדלת. הוא זז בין הגרגרים האחרים ושומר על צורתו. כל גרגר הוא מוצק.');
+   caption('s1',2,'גם אבקה מורכבת מגרגרים מוצקים. כדי לזהות את מצב הצבירה, הסתכלי על הגרגר עצמו.');
+ }else{
+   show('s2',0,'דמייני שקוביית קרח הפכה למים בכוס. מה השתנה? הקרח היה מוצק ועכשיו המים נוזליים. גם אדי מים הם מים, הפעם במצב גזי. לשלוש האפשרויות האלה קוראים מצבי צבירה.');
+ }
+ show('s2',f,'כשקרח הופך למים נוזליים, זו התכה. כשהמים הופכים לאדים, זו התאדות. יש גם קיצור דרך שנקרא המראה. במעבר הזה מוצק הופך ישירות לגז בלי להפוך לנוזל בדרך.');
+ caption('s2',f,'קרח יבש ויוד הם דוגמאות לחומרים שיכולים לעבור המראה.');
+ show('s2',f+1,'דמייני מראה בחדר האמבטיה אחרי מקלחת. כשהאדים מתקררים והופכים לטיפות, זה עיבוי. אם נקרר מים עד שיהפכו לקרח, נקבל התמצקות, שנקראת גם קיפאון.');
+ caption('s2',f+1,'בעיבוי מתחילים בגז ומסיימים בנוזל. בקיפאון מתחילים בנוזל ומסיימים במוצק.');
+ show('s2',f+2,'בחולצה רטובה, מים עוברים לאוויר מפני השטח גם בלי לרתוח. זה אידוי. בסיר רותח נוצרות בועות אדים גם בתוך המים. זו רתיחה. בשני המקרים נוזל הופך לגז.','מה הקשר בין אידוי להתאדות?','התאדות היא המעבר מנוזל לגז. אידוי ורתיחה הן שתי דרכים שבהן המעבר הזה קורה.');
+ if(focused)show('s2',4,'איפה יתאדו יותר מים באותו זמן, בכלי צר או בכלי רחב? דמייני שאת מסתכלת מלמעלה. בכלי הרחב שטח הפנים החשוף לאוויר גדול יותר. כששאר התנאים זהים, קצב האידוי בו גבוה יותר.','מה זה קצב האידוי?','זו כמות המים שמתאדה בפרק זמן מסוים. כדי לבדוק את השפעת שטח הפנים, מתחילים באותה כמות מים ובאותה טמפרטורה ומשנים רק את שטח הפנים.');
+ show('s2',focused?5:3,'קרח שהפך למים עבר התכה. אבל מה קרה לסוכר שערבבת במים? הסוכר התפזר בתוך המים והתמוסס בהם. זו המסה. הסוכר הוא המומס והמים הם הממס.','איך אזכור מי הממס ומי המומס?','שאלי את עצמך מה התמוסס בתוך מה. הסוכר התמוסס, לכן הוא המומס. המים הם החומר שבו הוא התמוסס, ולכן הם הממס.');
+ show('s3',0,'דמייני מדחום בתוך כוס עם קרח שמתחיל להפוך למים. הטמפרטורה ברגע הזה נקראת נקודת ההתכה. אם נמשיך לחמם, נגיע לטמפרטורה שבה המים מתחילים לרתוח. זו נקודת הרתיחה.','למה לכל חומר יש שורה משלו?','לכל חומר טהור יש נקודות מעבר אופייניות בלחץ נתון. לכן מחפשים את הערכים של החומר שבשאלה ומשווים באותם תנאים.');
+ show('s3',1,'בכוס נשארה חצי קוביית קרח ומסביבה מים. אז מה יש בה, מוצק או נוזל? שניהם! באמצע ההתכה חלק מהקרח כבר הפך למים וחלק עדיין מוצק. בזמן רתיחה יש נוזל ובועות של גז.');
+ show('s3',focused?2:6,'דמייני שאת מריצה את הסרט לאחור. קרח הופך למים בהתכה, ומים חוזרים לקרח בקיפאון. בחומר טהור ובאותו לחץ, שני המעברים קורים באותה טמפרטורה. כך גם רתיחה ועיבוי של הגז הטהור.','מה פירוש חומר טהור?','זהו חומר מסוג אחד. בדוגמה של קרח ומים שניהם אותו חומר, גם כשחלק ממנו מוצק וחלק נוזלי.');
+ show('s3',focused?3:2,'דמייני שתי תחנות על מדחום. התחנה הנמוכה היא נקודת ההתכה והגבוהה היא נקודת הרתיחה. מתחת לראשונה החומר מוצק, ביניהן הוא נוזל ומעל לשנייה הוא גז.');
+ show('s3',focused?4:3,'מצאי בטבלה את המילה ״מים״. עברי באצבע לאורך אותה שורה. המספר 0 מסמן התכה והמספר 100 מסמן רתיחה. עכשיו נסי למצוא באותה דרך את שני המספרים של האצטון.');
+ show('s3',focused?5:4,'הפעם בודקים אצטון באפס מעלות. אפס גבוה ממינוס 95, נקודת ההתכה שלו, ונמוך מ־56, נקודת הרתיחה שלו. אנחנו בין שתי הנקודות, ולכן האצטון נוזלי.','אבל באפס מעלות מים קופאים, נכון?','נכון בתנאי הדוגמה. הפעם בדקנו אצטון, ולכן קראנו את שורת האצטון. אותה טמפרטורה יכולה להתאים למצבי צבירה שונים בחומרים שונים.');
+ show('s3',focused?6:5,'עכשיו החנקן במינוס 200 מעלות. דמייני מדחום שמתחמם ממינוס 210 לכיוון האפס. הוא יעבור קודם במינוס 200 ורק אחר כך במינוס 195. כלומר גם הפעם אנחנו בין שתי נקודות המעבר.','איזה מספר שלילי גדול יותר?','מבין שני מספרים שליליים, הגדול קרוב יותר לאפס. לכן מינוס 195 גדול ממינוס 200.');
+ if(focused){
+   show('s3',7,'בגרף יש שני קווי מדידה שנקראים צירים. הציר האופקי, משמאל לימין, מראה כמה אנרגיה נוספה בחימום. הציר האנכי, מלמטה למעלה, מראה את הטמפרטורה. עכשיו נעקוב אחרי גובה הקו.');
+   show('s3',8,'עקבי באצבע אחרי הקו משמאל לימין. שימי לב לשני הקטעים השטוחים. ממשיכים להוסיף אנרגיה, אבל הטמפרטורה נשארת קבועה בזמן המעבר. בקטע האופקי הראשון החומר ניתך ובשני הוא רותח.');
+ }else{
+   show('s4',0,'עקבי אחרי הקו משמאל לימין. הציר האופקי מראה כמה זמן עבר. הציר האנכי מראה את הטמפרטורה. בהתחלה המוצק מתחמם. כשהקו נעשה אופקי, החומר הטהור ניתך, כלומר הופך ממוצק לנוזל, והטמפרטורה נשארת קבועה.','מה קורה כשהקו עולה שוב?','ההתכה הסתיימה. החומר כבר נוזלי ועכשיו הטמפרטורה של הנוזל עולה.');
+   caption('s4',0,'זהו גרף לדוגמה של חומר טהור בלחץ קבוע.');
+   show('s4',1,'הפעם מתחילים בנוזל חם. הקו יורד כי הנוזל מתקרר. בקטע האופקי הנוזל מתמצק בטמפרטורה קבועה. כשהקו שוב יורד, החומר כבר מוצק וממשיך להתקרר.');
+   show('s4',2,'למה גרף של שעווה אמיתית יכול להיראות קצת אחרת? בגרף של חומר טהור ראינו התכה בטמפרטורה אחת. שעוות פרפין מסחרית יכולה להתחיל להינתך בטמפרטורה אחת ולסיים באחרת. זהו טווח טמפרטורות.');
+   caption('s4',2,'האיור מראה את המודל של חומר טהור. בניסוי משווים בין הטמפרטורות שנמדדו בזמנים שונים.');
+ }
+ show('v1',0,'דמייני קובייה מונחת בתוך קופסה. כמה מקום היא תופסת? למקום שגוף תופס קוראים נפח. גם לגז יש נפח, אף שקשה לראות אותו. הוא מתפשט וממלא את החלל הזמין לו בכלי.');
+ if(focused){
+   show('v1',1,'איך נתאר בדיוק כמה מקום הקובייה תופסת? נבחר קובייה קטנה שאורכה, רוחבה וגובהה סנטימטר אחד. לנפח שלה קוראים סנטימטר מעוקב, ובקיצור סמ״ק. זו יחידת מידה לנפח.');
+   show('v1',2,'מיליליטר אחד של מים תופס מקום של סנטימטר מעוקב אחד. לכן אם כתוב על כלי 250 מ״ל, אפשר לתאר את אותו נפח גם כ־250 סמ״ק. בליטר אחד יש אלף מיליליטרים.');
+   show('v1',3,'נניח שיש לך חצי ליטר מים. על המשורה כתובים מיליליטרים. עד איזה מספר יגיעו המים? ליטר שלם הוא אלף מיליליטרים, אז נחלק אלף לשני חלקים שווים.','מהי המרה?','המרה היא כתיבה של אותה כמות ביחידה אחרת. חצי ליטר, 0.5 ליטר ו־500 מ״ל הם שלוש דרכים לתאר אותו נפח.');
+   show('v1',4,'מה גדול יותר, חצי ליטר או 550 סמ״ק? קודם נכתוב את שניהם במיליליטרים. חצי ליטר הוא 500 מ״ל ו־550 סמ״ק הם 550 מ״ל. עכשיו קל לראות ש־550 גדול מ־500.');
+ }else{
+   show('v1',1,'דמייני קובייה שאורכה, רוחבה וגובהה סנטימטר אחד. נפחה סנטימטר מעוקב אחד, ובקיצור סמ״ק. מיליליטר אחד של מים תופס בדיוק אותו נפח. לבריכה נוח לבחור יחידה גדולה יותר, מטר מעוקב.');
+   show('v1',2,'המרה היא כתיבה של אותה כמות ביחידה אחרת. בכל ליטר יש אלף מיליליטרים. לכן מליטרים למיליליטרים מכפילים באלף. בכיוון ההפוך מחלקים באלף.','ואם הנפח כתוב במטרים מעוקבים?','בכל מטר מעוקב יש אלף ליטרים. ממטרים מעוקבים לליטרים מכפילים באלף. מליטרים למטרים מעוקבים מחלקים באלף.');
+   show('v1',3,'מה תעדיפי אם את רוצה יותר מים, חצי ליטר או 300 מ״ל? כדי להשוות, נכתוב את שתי הכמויות באותה יחידה. חצי מאלף מיליליטרים הוא 500 מיליליטרים. עכשיו השווי בין המספרים.');
+ }
+ show('v2',0,'דמייני שמזגת מים לכלי גבוה עם קווי סימון. זהו כלי למדידת נפח שנקרא משורה. לקווים קוראים שנתות ולגובה פני המים קוראים מפלס. '+(focused?'המספר שליד המפלס מראה את נפח המים. למדידת תיבה נשתמש בסרגל.':'הביטי בגובה העיניים וקראי את הסימון בתחתית הקשת של פני המים.'));
+ show('v2',1,'דמייני תיבה מלאה בקוביות קטנות. כדי לדעת כמה קוביות יש בשכבה אחת, מכפילים אורך ברוחב. הגובה אומר כמה שכבות יש. לכן נפח התיבה הוא אורך כפול רוחב כפול גובה. את שלוש המידות מודדים בסרגל.','איך מתחילים עם סרגל?','מודדים את האורך, הרוחב והגובה באותה יחידה. אם שלוש המידות בסנטימטרים, הנפח מתקבל בסנטימטרים מעוקבים.');
+ if(focused){
+   show('v2',2,'לקו המפגש בין שתי פאות, כלומר שני צדדים שטוחים של הקובייה, קוראים מקצוע. בקובייה שלנו אורך כל מקצוע הוא 10 ס״מ. לאורך כל שורה נכנסות עשר קוביות קטנות של סמ״ק אחד. כמה קוביות יש בעשר שורות כאלה?');
+   show('v2',3,'איך מודדים שרשרת שמתפתלת? קוראים את מפלס המים במשורה, משקיעים את השרשרת כולה וקוראים שוב. השרשרת תופסת מקום, ולכן המפלס עולה. מחסרים את הקריאה הראשונה מהשנייה ומקבלים את נפח השרשרת.');
+   show('v2',4,'קחי בדמיון שני גושים זהים של פימו, חומר דומה לפלסטלינה. משטחים רק אחד מהם. בכל משורה יש 50 סמ״ק מים. אם נשקיע גוש אחד בכל משורה, האם הגוש השטוח ידחה פחות מים?');
+ }else{
+   show('v2',2,'אבן או מפתח קשה למדוד בסרגל. בשיטת ארכימדס מודדים כמה מים הגוף דוחה. קוראים את המפלס לפני ההשקעה ואחריה. מחסרים את הנפח ההתחלתי מהסופי ומקבלים את נפח הגוף.','מה חשוב לבדוק לפני המדידה?','הגוף צריך להיות שקוע כולו במים. השיטה מתאימה כאן לגוף שאינו סופג מים ואינו מתמוסס בהם.');
+   show('v3',0,'דמייני שאת משטחת כדור פלסטלינה. הוא נעשה רחב יותר וגם דק יותר. אם כל הפלסטלינה נשארה בידייך ורק הצורה השתנתה, היא תופסת אותו מקום במרחב. הנפח נשמר.');
+   show('v3',1,'איך נדע שהנפח באמת נשאר קבוע? נמדוד את נפח הכדור, נשטח אותו ונמדוד שוב באותה דרך. בסוף נשווה את שתי התוצאות. חשוב להשתמש באותו גוש לאורך כל הבדיקה.');
+   show('v3',2,'המים בקערה נראים נמוכים יותר. האם זה אומר שיש פחות מים? אם העברנו את כל המים בלי לשפוך ובאותה טמפרטורה, הנפח נשמר. המפלס ירד כי המים התפרשו על שטח רחב יותר.');
+   show('v4',0,'נייר צמוד לתחתית כוס הפוכה. בהדמיה הכוס יורדת ישר לתוך המים והנייר נשאר יבש. מה עצר את המים? האוויר הכלוא בכוס תופס מקום ומונע מהמים למלא אותה.');
+   show('v4',1,'החלק שנע במזרק נקרא בוכנה. דמייני שאת דוחפת אותה פנימה כשהפתח סגור. אותה כמות אוויר תופסת עכשיו פחות מקום. הנפח קטן והמסה, כלומר כמות החומר, נשמרת. לתהליך קוראים דחיסה.');
+   show('v4',2,'עכשיו נמשוך את הבוכנה החוצה כשהפתח עדיין סגור. יש לאוויר יותר מקום והוא מתפשט וממלא את החלל. נפח האוויר גדל, אבל כמות האוויר נשארת קבועה.');
+   show('v4',3,'שני מכלים באותו גודל מכילים אותו גז. האם בהכרח יש בהם אותה כמות חומר? אפשר לדחוס יותר גז לאחד מהם. הנפח לבדו מלמד כמה מקום הגז תופס. כדי להשוות כמויות חומר נשווה מסות.');
+ }
+}
+
+{
+ const show=(id,i,text,question,answer)=>{
+   const c=LEARN[id][i];c.text=text;
+   if(question)c.more=[question,answer];
+ };
+ show('m1',0,'מה משותף לספר, למים בכוס ולאוויר בבלון? כולם עשויים מחומר. לכמות החומר בגוף קוראים מסה. כשאנחנו רוצות לגלות מה המסה של גוף, אנחנו משתמשות במאזניים.','מה ההבדל בין מסה לנפח?','מסה עונה על השאלה כמה חומר יש בגוף. נפח עונה על השאלה כמה מקום הגוף תופס.');
+ show('m1',1,'מיליגרם, גרם, קילוגרם וטונה הם שמות של יחידות מסה. דמייני סולם. בכל עלייה של שלב אחד ברשימה הזאת, היחידה גדלה פי אלף. למשל, קילוגרם אחד שווה לאלף גרם.');
+ LEARN.m1[1].title='איך עולים ממיליגרם לטונה?';
+ if(focused)show('m1',2,'יש לך 0.4 קילוגרם. כמה זה בגרמים? בכל קילוגרם יש אלף גרם, ולכן נכפיל 0.4 באלף. נקבל 400 גרם. כמות החומר נשארה זהה, רק בחרנו יחידה קטנה יותר.');
+ show('m1',focused?3:2,'המרה היא כתיבת אותה מסה ביחידה אחרת. הגרם הוא יחידה קטנה מהקילוגרם, ולכן צריך יותר גרמים כדי לתאר אותה מסה. בכל צעד ליחידה קטנה יותר מכפילים באלף. בכל צעד בחזרה מחלקים באלף.','איך אבדוק שבחרתי בכיוון הנכון?',focused?'טונה גדולה מקילוגרם. לכן כשממירים 500 קילוגרם לטונות, המספר צריך לקטון. מחלקים באלף ומקבלים חצי טונה.':'קילוגרם גדול מגרם. לכן כשממירים 3,000 גרם לקילוגרמים, המספר צריך לקטון. מחלקים באלף ומקבלים 3 קילוגרמים.');
+ show('m1',focused?4:3,'דמייני נדנדה עם כף בכל צד. אלה מאזני כפות. כשהכפות באותו גובה המאזניים מאוזנים, והמסות שוות. אם כף אחת יורדת, לחפץ שעליה יש מסה גדולה יותר.');
+ show('m1',focused?5:4,'איך מוצאים את המסה של חפץ בעזרת מאזני כפות? מניחים אותו בכף אחת. בכף השנייה מניחים אבני מסה, משקולות שהמסה שלהן ידועה. כשהכפות מתאזנות, מחברים את המסות של כל האבנים.');
+ if(!focused)show('m1',5,'במאזניים האלה יש שלוש זרועות. על כל זרוע קוראים מספר אחר כשהמאזניים מאוזנים. כדי לקבל את מסת הגוף מחברים את שלוש הקריאות. בדוגמה שלנו כולן בגרמים.');
+ show('m1',6,'הכוס עם המים על המאזניים. הצג מראה 300 גרם. רגע, גם הכוס כלולה במספר הזה! הכוס הריקה לבדה היא 100 גרם, ולכן נחסיר 100 גרם מהקריאה הראשונה ונקבל את מסת המים.');
+ show('m1',7,focused?'כדי שהגז יישאר בפנים, משתמשים בכלי אטום, כלומר כלי שהגז לא יכול לצאת ממנו. שוקלים את הכלי עם הגז ומחסרים את מסת הכלי הריק. מה שנשאר בחישוב הוא מסת הגז.':'כדי למצוא את מסת הגז בכלי אטום מחסרים את מסת הכלי הריק ממסת הכלי עם הגז. אבל מה אם בכדור כבר היה אוויר לפני שניפחנו אותו? ההפרש בין השקילות ייתן רק את מסת האוויר שנוסף.');
+ if(focused)show('m1',8,'גוש פלסטלינה אחד הפך להמון חתיכות קטנות. מה יראו המאזניים אם נניח עליהן את כל החתיכות יחד? בדיוק אותה מסה. זהו חוק שימור המסה. כל עוד לא הוספנו ולא גרענו חומר, המסה הכוללת נשמרת.');
+ else show('m1',8,'בגרם אחד יש אלף מיליגרמים. לכן שני גרמים הם אלפיים מיליגרמים. בכיוון ההפוך, כדי לגלות כמה גרמים הם 750 מיליגרם, מחלקים 750 באלף. התוצאה קטנה מגרם אחד.');
+ show('m2',0,'כשאת מחזיקה תיק ביד, את מרגישה שהוא נמשך למטה. כדור הארץ מושך את התיק בכוח שנקרא כוח הכבידה. לכוח הזה שפועל על התיק קוראים משקל. המסה מתארת כמה חומר יש בתיק.','מה ישפיע על המשקל?','גם מסת הגוף וגם הכבידה במקום שבו הוא נמצא. באותו מקום, לגוף בעל מסה גדולה יותר יש משקל גדול יותר.');
+ if(focused)show('m2',1,'רוצה לדעת כמה חומר יש בתיק? מדדי את המסה במאזניים וקראי את התוצאה בגרמים או בקילוגרמים. רוצה לדעת באיזה כוח הוא נמשך? מדדי את המשקל במד כוח. את התוצאה תקבלי בניוטון, יחידת מידה של כוח.');
+ else LEARN.m2[0].visual.caption='את המסה מודדים במאזניים. את המשקל מודדים במד כוח, ביחידות של ניוטון. באותו מקום, ככל שהמסה גדולה יותר גם המשקל גדול יותר.';
+ show('m2',focused?2:1,'דמייני שאת לוקחת את אותו התיק לירח. כל מה שארזת נשאר בפנים, לכן המסה שלו לא השתנתה. על הירח כוח הכבידה חלש יותר. אם תמדדי את המשקל במד כוח, תראי מספר קטן יותר.');
+ if(!focused){
+   show('m3',0,'צורפת קיבלה 20 גרם זהב והכינה טבעת, שרשרת ועגילים. אם השתמשה בכל הזהב ושום דבר לא אבד, כל התכשיטים יחד הם עדיין 20 גרם. זהו חוק שימור המסה.','למה שוקלים את כולם יחד?','הזהב התחלק בין התכשיטים. כדי להשוות את המסה לפני השינוי ואחריו, צריך לכלול את כל החלקים.');
+   show('m3',1,'בתוך כלי סגור יש 100 גרם קרח. הקרח ניתך ועכשיו רואים רק מים. האם חלק מהחומר נעלם? כל החומר נשאר בכלי, ולכן גם מסת המים היא 100 גרם.');
+   LEARN.m3[1].visual.caption='גם כשמעבירים את כל המים לכלי אחר בלי לשפוך, מסת המים נשמרת.';
+   show('m3',2,'למה מסת המים שנשארו בכוס פתוחה יכולה לקטון? חלק מהמים התאדו ועברו לאוויר. אם נמדוד רק את מה שנשאר בכוס, האדים שיצאו לא ייכללו במדידה.','ומה קורה במזרק אטום?','גם אם נדחס את הגז, הוא לא יוכל לצאת. נפח הגז ישתנה ומסתו תישאר קבועה.');
+   show('a1',0,'דמייני שאת מתרחקת מכדור הארץ ורואה סביבו מעטפת של גזים. למעטפת הזאת קוראים אטמוספירה. האוויר שאת נושמת הוא תערובת, כלומר כמה גזים שנמצאים יחד. גם לאוויר יש מסה ונפח.');
+   show('a1',1,'איזה גז תופס הכי הרבה מקום באוויר? דמייני שחילקנו נפח של אוויר יבש למאה חלקים שווים. כל חלק הוא אחוז אחד. בערך 78 חלקים הם חנקן, 21 הם חמצן וחלק אחד שייך לשאר הגזים.','מי נמצא בקבוצה הקטנה?','בעיקר ארגון, שתופס בערך 0.9% מנפח האוויר היבש. יש שם גם מעט פחמן דו־חמצני.');
+   show('a1',2,'דמייני שמישהו הסתיר את אחוז הגזים האחרים בתרשים. איך נשחזר אותו? קודם נחבר את האחוזים של החנקן והחמצן. יחד קיבלנו 99%. עכשיו נחסיר את ה־99% מהשלם, שהוא 100%.');
+   show('a2',0,'מה משותף לצוללן ולגחלת בקצה קיסם? הצוללן זקוק לחמצן לנשימה, וחמצן גם תומך בבעירה. קיסם שיש בקצהו גחלת בלי להבה נקרא קיסם עומם. בהדמיה הוא מתלקח מחדש בסביבה עשירה בחמצן.');
+   show('a2',1,'הבועות במשקה מוגז מכילות פחמן דו־חמצני. אותו גז משמש גם במטפים מסוימים לכיבוי אש. איך זה קשור? פחמן דו־חמצני אינו תומך בבעירה, ולכן הוא יכול לסייע בכיבוי הלהבה.');
+   show('a2',2,'בהדמיה מופיע נוזל צלול שנקרא מי סיד. הביטי בו לפני הבדיקה ואחריה. כשהוא נעשה עכור, כלומר קשה לראות דרכו, זה סימן שמצביע בבדיקה הזאת על נוכחות פחמן דו־חמצני.');
+   show('a2',3,'איך צמח ירוק מייצר לעצמו מזון? הוא משתמש בפחמן דו־חמצני ובמים ובעזרת אור מייצר סוכר. בזמן התהליך נפלט חמצן. לתהליך הזה קוראים פוטוסינתזה.');
+   show('a3',0,'שלושה בלונים זהים תופסים אותו מקום. האם יש בהם אותה כמות חומר? באותו נפח ובאותם תנאים, מסת המימן קטנה ממסת האוויר, ומסת הפחמן הדו־חמצני גדולה ממנה.','מה ההבדל בין נפח למסה כאן?','הנפח הוא המקום שהגז תופס בתוך הבלון. המסה היא כמות החומר שיש בגז. אפשר למלא אותו נפח בגזים בעלי מסות שונות.');
+   show('a3',1,'דמייני שאת משחררת את שלושת הבלונים מאותו גובה. עקבי אחרי בלון האוויר. לפי ההמחשה, כעבור זמן קצר בלון המימן נמצא מעליו ובלון הפחמן הדו־חמצני מתחתיו.');
+   show('a3',2,'למה גחלים שכמעט כבו יכולות לבעור חזק יותר כשמנפנפים לידן? הנפנוף מביא אליהן אוויר טרי. באוויר יש חמצן, והחמצן תומך בבעירה.');
+   show('a3',3,'בהדמיה מכסים נר בוער בצנצנת. למה הנר נשאר דולק לרגע? בהתחלה יש באוויר שבצנצנת חמצן. הבעירה צורכת אותו, וכמעט אין אספקה של אוויר חדש. כשהחמצן שנותר כבר לא מספיק לבעירה, הנר כבה.');
+ }
+}
+
+const keyWords=['חוק שימור המסה','נקודת ההתכה','נקודת הרתיחה','מצבי צבירה','מצב צבירה','שטח הפנים','קצב האידוי','התמצקות','קיפאון','התאדות','התכה','המראה','עיבוי','אידוי','רתיחה','המסה','המומס','הממס','חומר טהור','ציר האופקי','ציר האנכי','טווח טמפרטורות','מיליליטר','סנטימטר מעוקב','מטר מעוקב','מיליגרם','קילוגרם','המרה','משורה','שנתות','מפלס','מקצוע','שיטת ארכימדס','נפח התיבה','בוכנה','דחיסה','מתפשט','מאזני כפות','אבני מסה','מאזניים','כוח הכבידה','מד כוח','ניוטון','משקל','אטמוספירה','תערובת','אחוז אחד','קיסם עומם','מי סיד','פוטוסינתזה','פחמן דו־חמצני','תומך בבעירה','חמצן','מימן','מסה','נפח'];
+function explainText(c){
+ const terms=keyWords.filter(t=>c.text.includes(t)).slice(0,3);
+ const bold=new RegExp('(^|[^א-ת])([בהוכלמש]?)('+terms.join('|')+')(?=$|[^א-ת])','g');
+ const mark=t=>terms.length?mathText(t).replace(bold,(all,space,prefix,word)=>space+'<strong>'+prefix+word+'</strong>'):mathText(t);
+ const split=c.text.match(/^(.{12,85}?[.?]) (.{42,})$/);
+ return split&&c.text.length>112?mark(split[1])+'<span class="idea">'+mark(split[2])+'</span>':mark(c.text);
+}
+function explainMore(c){
+ return c.more?'<details class="curious"><summary>'+esc(c.more[0])+'</summary><p>'+mathText(c.more[1])+'</p></details>':'';
+}
 function regularDone(){
  return focused&&DATA.lessons.every(l=>qOf(l.id).every(q=>st.records[q.id]?.attempts>0));
 }
@@ -262,6 +384,16 @@ const round=x=>Math.round(x*100);const shuffle=a=>{const b=[...a];for(let i=b.le
 function navigate(type,id='',top=true){if(type!=='quiz'&&missionFor(st.session))leaveTrip(false);if(type!=='lesson')reviewing=false;screen={type,id};st.lastScreen={type,id};save();if(top)window.scrollTo(0,0);render();}
 function updateChrome(){const x=getStats(DATA.questions);$('points').textContent='★ '+x.correct*10;let tab=['home','world','lesson','examIntro','quiz','result','worksheet'].includes(screen.type)?'home':screen.type;document.querySelectorAll('#nav button').forEach(b=>{b.classList.toggle('active',b.dataset.act===tab);if(b.dataset.act===tab)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});}
 const head=(title,act='home',arg='')=>`<div class="pagehead">${btn('›',act,arg,'back')}<h2>${esc(title)}</h2></div>`;
+document.addEventListener('toggle',event=>{
+ const panel=event.target;
+ if(!panel.open||!panel.matches('details.curious'))return;
+ requestAnimationFrame(()=>{
+   if(!panel.isConnected||!panel.open)return;
+   const bottom=document.getElementById('nav').getBoundingClientRect().top;
+   const delta=panel.getBoundingClientRect().bottom-bottom+14;
+   if(delta>0)window.scrollBy(0,delta);
+ });
+},true);
 function render(){updateChrome();document.querySelector('.brand small').textContent=focused?'כיתה ז׳ • יוצאות לגלות':'כיתה ז׳ • מעבדת האתגרים';const a=$('app');let html='';switch(screen.type){case'home':html=home();break;case'worksheet':html=worksheetView();break;case'world':html=world(screen.id);break;case'lesson':html=lessonView(screen.id);break;case'quiz':html=quizView();break;case'result':html=resultView();break;case'mistakes':html=mistakesView();break;case'progress':html=progressView();break;case'examIntro':html=examIntro();break;default:html=home();}if(!focused&&!(screen.type==='quiz'&&missionFor(st.session)))html='<div style="margin-bottom:12px">'+btn('בחזרה למעבדה שלי','toggleMode','','btn secondary full')+'</div>'+html;a.innerHTML=html;if(screen.type==='lesson'){renderSim();renderLabExtras();} }
 function worksheetIDs(round){return DATA.questions.filter(q=>q.worksheet?.round===round).map(q=>q.id);}
 function caseTitle(i){return '🔎 תיק '+(i+1)+' · '+[130,60,25,250][i]+' מעלות'}
@@ -318,7 +450,7 @@ function svgText(t){return esc(String(t??'').replace(numericExpression,m=>'\u206
 function learnVisual(v){if(v.kind==='heat12')return '<div class="learn-visual">'+sv('<path d="M30 12V155H309" stroke="#53647f" stroke-width="2" fill="none"/><path d="M32 150L78 107H143L183 55H248L284 12" stroke="#5947bf" stroke-width="4" fill="none"/>'+txt(110,97,'התכה')+txt(216,45,'רתיחה')+txt(14,85,'טמפרטורה','transform="rotate(-90 14 85)"')+txt(170,175,'אנרגיה שנוספה'),'0 0 320 185','גרף חימום עם שני קטעים אופקיים בהתכה וברתיחה')+'<p class="learn-caption">'+esc(v.caption)+'</p></div>';let body='',a=v.items||[];
  if(v.kind==='tiles')body=`<div class="concept-tiles ${a.length===3?'three':a.length===1?'one':''}">${a.map(([k,t,b])=>`<div class="concept-tile">${miniArt(k)}<strong>${esc(t)}</strong><span>${mathText(b)}</span></div>`).join('')}</div>`;
  else if(v.kind==='steps')body=`<div class="concept-steps">${a.map(([k,t,b])=>`<div class="concept-step">${miniArt(k)}<div><strong>${esc(t)}</strong><span>${esc(b)}</span></div></div>`).join('')}</div>`;
- else if(v.kind==='equation')body=`<div class="concept-eq">${a.map(([t,b])=>`<div class="eqrow"><small>${esc(t)}</small><b>${mathText(b)}</b></div>`).join('')}</div>`;
+ else if(v.kind==='equation')body=`<div class="concept-eq">${a.map(([t,b])=>`<div class="eqrow"><small>${esc(t)}</small><b dir="${/^[0-9].*[×÷+=−]/.test(b)?'ltr':'rtl'}">${mathText(b)}</b></div>`).join('')}</div>`;
  else if(v.kind==='scale')body=`<div class="learn-scale">${a.map(([t,b],i)=>`<div style="background:${['#e5e9ff','#d9f2fb','#fae9cc'][i]}"><b>${esc(t)}</b>${esc(b)}</div>`).join('')}</div>`;
   else if(v.kind==='worksheetTable'){body=`<table class="class-table"><thead><tr><th>חומר</th><th>נקודת התכה</th><th>נקודת רתיחה</th></tr></thead><tbody>${a.map(([n,m,b])=>`<tr><th scope="row">${esc(n)}</th><td><bdi dir="ltr">${m}°C</bdi></td><td><bdi dir="ltr">${b}°C</bdi></td></tr>`).join('')}</tbody></table>`;}
   else if(v.kind==='tempCompare'){let lo=a[0][1],mid=a[1][1],hi=a[2][1],pad=(hi-lo)*0.2;const x=n=>26+268*(n-(lo-pad))/(hi-lo+pad*2);body=sv(`<path d="M15 62H305" stroke="#6b7890" stroke-width="2"/><path d="M299 57l6 5-6 5" fill="none" stroke="#6b7890" stroke-width="2"/>${a.map(([label,n],i)=>`<circle cx="${x(n)}" cy="62" r="${i===1?7:5}" fill="${i===1?'#5e48c6':'#7188aa'}"/><line x1="${x(n)}" y1="${i===1?70:54}" x2="${x(n)}" y2="${i===1?91:34}" stroke="#7188aa"/>${txt(x(n),i===1?106:24,n+'°C','direction="ltr" font-size="13" font-weight="700"')}`).join('')}${txt(160,126,'הטמפרטורה עולה משמאל לימין','font-size="11"')}`,'0 0 320 139');body+=`<div class="concept-eq temp-labels">${a.map(([label,n])=>`<div class="eqrow"><small>${esc(label)}</small><b dir="ltr">${n}°C</b></div>`).join('')}</div>`;}
@@ -355,7 +487,7 @@ function lessonView(id){let l=L[id],w=W[l.world],arr=qOf(id),cards=stepsFor(id),
  if(coaching)label='ביחד • שלב '+(i-cards.length+3)+' מתוך 2';
  else if(c.kind==='worked')label='צעד אחר צעד';else if(extra)label='התנסות '+(i-contentCount+1)+' מתוך '+cards.filter(x=>x.kind==='sim'||x.kind==='lab').length;
  let intro=`<div class="pagehead compact-lesson-head">${btn('›','world',w.id,'back')}<div class="learn-heading"><div class="small">${w.icon} ${esc(w.short)}</div><h1>${esc(l.title)}</h1></div></div><div class="learn-meter"><div class="prog-label"><span>${label}</span></div>${progress(i+1,cards.length,w.color)}</div>`;
- let card=coaching?coachView(id,i,c):explaining||c.kind==='worked'?`<section class="card learn-card"><h2>${esc(c.title)}</h2><p class="explain">${mathText(c.text)}</p>${abbreviationGuide(c.text,c.visual.items,c.visual.caption)}${learnVisual(c.visual)}</section>`:`<section class="learn-labs">${c.kind==='sim'?'<section id="sim" class="sim" aria-label="המחשה אינטראקטיבית"></section>':`<section id="lab-${c.id}" class="sim virtual-lab" aria-label="ניסוי וירטואלי"></section>`}</section>`;
+ let card=coaching?coachView(id,i,c):explaining||c.kind==='worked'?`<section class="card learn-card"><h2>${esc(c.title)}</h2><p class="explain">${explainText(c)}</p>${abbreviationGuide(c.text,c.visual.items,c.visual.caption)}${learnVisual(c.visual)}${explainMore(c)}</section>`:`<section class="learn-labs">${c.kind==='sim'?'<section id="sim" class="sim" aria-label="המחשה אינטראקטיבית"></section>':`<section id="lab-${c.id}" class="sim virtual-lab" aria-label="ניסוי וירטואלי"></section>`}</section>`;
  let next=!ready?'':done?(reviewing&&st.session?btn('חזרה לשאלה','resume','','btn full success'):btn('עכשיו תורך · '+arr.length+' חידות','startLesson',id,'btn full success')):btn((!focused||id==='s2')&&i===contentCount-1?'בואי ננסה':cards[i+1]?.kind==='worked'?'איך פותרים את זה?':cards[i+1]?.kind==='coach'?(coaching?'לשלב הבא':'נפתור יחד'):'המשיכי','learnMove',String(i+1),'btn full');
  let prev=i?btn('למסך הקודם','learnMove',String(i-1),'btn outline'):'';
  let nav=`<div class="learn-actions">${next}${prev}</div>${reviewing&&st.session&&!done?`<div class="learn-optional">${btn('חזרה לשאלה','resume','','btn ghost compact')}</div>`:''}${extra&&!focused&&!coaching&&!done&&!reviewing?`<div class="learn-optional">${btn('ישר לחידות','startLesson',id,'btn ghost compact')}</div>`:''}${i>0?`<div class="learn-optional">${btn('חזרי להסברים','learnMove','0','btn ghost compact')}</div>`:''}`;
